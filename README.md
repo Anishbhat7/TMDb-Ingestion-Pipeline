@@ -202,6 +202,19 @@ Connects productions and genres.
 
 Connects productions and companies.
 
+## Why this schema?
+
+The schema was designed as a normalized relational model because productions, people, companies, and genres have many-to-many relationships.
+
+For example, one production can have many people involved, and one person can work on many productions. Instead of storing credits as a flattened table, separate entity tables (`productions`, `people`, `companies`, `genres`) are connected through relationship tables (`credits`, `production_companies`, `production_genres`).
+
+This avoids duplicate data, makes updates easier, and allows queries such as:
+- finding all productions a person worked on
+- finding all people involved in a production
+- filtering productions by genre or production company
+
+TMDb IDs are stored as external identifiers because names are not reliable keys and can vary across sources.
+
 ## Handling Data Quality Issues
 
 ### Missing fields
