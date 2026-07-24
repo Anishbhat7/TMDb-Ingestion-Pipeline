@@ -73,6 +73,8 @@ TMDb-Ingestion-Pipeline/
 
 # Setup Instructions
 
+Python version - 3.14.0
+
 ```bash
 1. Clone repository
 git clone https://github.com/Anishbhat7/TMDb-Ingestion-Pipeline.git
